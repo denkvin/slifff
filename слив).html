@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Слив</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #btn {
+      padding: 16px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #e11d48;
+      color: #fff;
+      cursor: pointer;
+    }
+    #screamer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 10;
+    }
+    #screamer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <button id="btn">Нажми сюда</button>
+
+  <div id="screamer">
+    <!-- Замените ссылку на свою картинку -->
+    <img id="img" src="53771149-31c8-417f-8972-1dd6803a96b7.jpg" alt="слив">
+  </div>
+
+  <!-- Замените ссылку на свой звук (mp3/ogg) -->
+  <audio id="sound" src="scream.mp3.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const screamer = document.getElementById('screamer');
+    const sound = document.getElementById('sound');
+
+    btn.addEventListener('click', () => {
+      screamer.style.display = 'block';
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 300]);
+      }
+    });
+  </script>
+</body>
+</html>
